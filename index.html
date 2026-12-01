@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#14171c" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="SpinRobin - 1-Table Table Tennis Endless Longest-Wait-First Queue for Singles and Doubles.">
+  <meta property="og:title" content="SpinRobin - Table 1 Queue">
+  <meta property="og:description" content="1-Table Table Tennis Endless Longest-Wait-First Queue for Singles and Doubles.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="http://spinrobin.hub/">
+  <link rel="canonical" href="http://spinrobin.hub/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e57a2e' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12.5 14.5a6 6 0 1 0-8.49-8.49 6 6 0 0 0 8.49 8.49Z'/%3E%3Cpath d='M11.8 13.8 17 19a1.4 1.4 0 0 1-2 2l-5.2-5.2'/%3E%3Ccircle cx='18.5' cy='6.5' r='2.2'/%3E%3C/svg%3E">
+  <title>SpinRobin - Table 1 Queue</title>
+  <link rel="stylesheet" href="./style.css?v=3.1">
+</head>
+<body>
+  <!-- SHARED SVG ICON SPRITE (24px grid, 1.75px rounded line stroke) -->
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-paddle" viewBox="0 0 24 24">
+        <path d="M12.5 14.5a6 6 0 1 0-8.49-8.49 6 6 0 0 0 8.49 8.49Z"/>
+        <path d="M11.8 13.8 17 19a1.4 1.4 0 0 1-2 2l-5.2-5.2"/>
+        <circle cx="18.5" cy="6.5" r="2.2"/>
+      </symbol>
+      <symbol id="i-user" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="4"/>
+        <path d="M5 20a7 7 0 0 1 14 0"/>
+      </symbol>
+      <symbol id="i-users" viewBox="0 0 24 24">
+        <circle cx="9" cy="8" r="3.5"/>
+        <path d="M3 20a6 6 0 0 1 12 0"/>
+        <circle cx="16.5" cy="9" r="2.75"/>
+        <path d="M16.5 14.2a5 5 0 0 1 4.5 5.8"/>
+      </symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24">
+        <path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/>
+        <path d="M7 6H4v2a3 3 0 0 0 3 3"/>
+        <path d="M17 6h3v2a3 3 0 0 1-3 3"/>
+        <path d="M12 14v5"/>
+        <path d="M8 19h8"/>
+      </symbol>
+      <symbol id="i-bar-chart" viewBox="0 0 24 24">
+        <path d="M5 20v-7"/>
+        <path d="M12 20V5"/>
+        <path d="M19 20v-11"/>
+        <path d="M3 20h18"/>
+      </symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24">
+        <rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/>
+        <rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/>
+        <rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/>
+        <rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 7v5l3.2 2"/>
+      </symbol>
+      <symbol id="i-swap" viewBox="0 0 24 24">
+        <path d="M4 8h15"/>
+        <path d="m15 4 4 4-4 4"/>
+        <path d="M20 16H5"/>
+        <path d="m9 12-4 4 4 4"/>
+      </symbol>
+      <symbol id="i-shuffle" viewBox="0 0 24 24">
+        <path d="M3 7h4l10 10h4"/>
+        <path d="m18 14 3 3-3 3"/>
+        <path d="M3 17h4l3-3"/>
+        <path d="M14 10l3-3h4"/>
+        <path d="m18 4 3 3-3 3"/>
+      </symbol>
+      <symbol id="i-play" viewBox="0 0 24 24">
+        <path d="M7 5.5 18.5 12 7 18.5V5.5Z"/>
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m5 12.5 4.5 4.5L19 7.5"/>
+      </symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24">
+        <path d="M9 7H4v5"/>
+        <path d="M4 12a8 8 0 1 1 2.3 5.7"/>
+      </symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24">
+        <path d="M20 11a8 8 0 0 0-14.5-4.6L4 8"/>
+        <path d="M4 4v4h4"/>
+        <path d="M4 13a8 8 0 0 0 14.5 4.6L20 16"/>
+        <path d="M20 20v-4h-4"/>
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="6.5"/>
+        <path d="m20 20-4.2-4.2"/>
+      </symbol>
+      <symbol id="i-printer" viewBox="0 0 24 24">
+        <path d="M7 8V4h10v4"/>
+        <rect x="4" y="8" width="16" height="8" rx="2"/>
+        <path d="M7 14h10v6H7v-6Z"/>
+      </symbol>
+      <symbol id="i-broom" viewBox="0 0 24 24">
+        <path d="M19 4 11 12"/>
+        <path d="M8.5 10.5 13.5 15.5"/>
+        <path d="M7.5 11.5 4 19l7.5-3.5"/>
+        <path d="M6.5 15.5 9.5 18.5"/>
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10Z"/>
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 3v2"/>
+        <path d="M12 19v2"/>
+        <path d="M3 12h2"/>
+        <path d="M19 12h2"/>
+        <path d="m5.6 5.6 1.4 1.4"/>
+        <path d="m17 17 1.4 1.4"/>
+        <path d="m18.4 5.6-1.4 1.4"/>
+        <path d="m7 17-1.4 1.4"/>
+      </symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24">
+        <path d="M16.5 4.5a2.1 2.1 0 0 1 3 3L8.5 18.5 4 20l1.5-4.5 11-11Z"/>
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24">
+        <path d="M6 6 18 18"/>
+        <path d="M18 6 6 18"/>
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14"/>
+        <path d="M5 12h14"/>
+      </symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24">
+        <path d="M5 12h14"/>
+      </symbol>
+      <symbol id="i-grip" viewBox="0 0 24 24">
+        <circle cx="9" cy="6" r="1"/>
+        <circle cx="15" cy="6" r="1"/>
+        <circle cx="9" cy="12" r="1"/>
+        <circle cx="15" cy="12" r="1"/>
+        <circle cx="9" cy="18" r="1"/>
+        <circle cx="15" cy="18" r="1"/>
+      </symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24">
+        <rect x="6.5" y="5" width="4" height="14" rx="1"/>
+        <rect x="13.5" y="5" width="4" height="14" rx="1"/>
+      </symbol>
+      <symbol id="i-flame" viewBox="0 0 24 24">
+        <path d="M12 3c1.5 3 5 5.2 5 9.5a5 5 0 0 1-10 0c0-2.2 1-4.2 2.5-5.7.2 1.6 1 2.7 2 3.2-.3-2.5.1-4.8.5-7Z"/>
+      </symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24">
+        <path d="M4 7h16"/>
+        <path d="M9 7V4.5h6V7"/>
+        <path d="M6.5 7 7.5 19.5a1.5 1.5 0 0 0 1.5 1.5h6a1.5 1.5 0 0 0 1.5-1.5L17.5 7"/>
+        <path d="M10 11v6"/>
+        <path d="M14 11v6"/>
+      </symbol>
+      <symbol id="i-alert-triangle" viewBox="0 0 24 24">
+        <path d="M10.4 4.2 3.3 17a1.8 1.8 0 0 0 1.6 2.7h14.2a1.8 1.8 0 0 0 1.6-2.7L13.6 4.2a1.8 1.8 0 0 0-3.2 0Z"/>
+        <path d="M12 9.5v4"/>
+        <path d="M12 16.8h.01"/>
+      </symbol>
+      <symbol id="i-ban" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.5"/>
+        <path d="M6 6l12 12"/>
+      </symbol>
+      <symbol id="i-list" viewBox="0 0 24 24">
+        <path d="M9 6h11"/>
+        <path d="M9 12h11"/>
+        <path d="M9 18h11"/>
+        <path d="M4.5 6h.01"/>
+        <path d="M4.5 12h.01"/>
+        <path d="M4.5 18h.01"/>
+      </symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24">
+        <path d="M12 17v5"/>
+        <path d="M7 11h10l-1.5-6h-7L7 11Z"/>
+        <path d="M5 17h14l-2-6H7l-2 6Z"/>
+      </symbol>
+      <symbol id="i-chevron-up" viewBox="0 0 24 24">
+        <path d="m6 15 6-6 6 6"/>
+      </symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24">
+        <path d="m6 9 6 6 6-6"/>
+      </symbol>
+      <symbol id="i-more" viewBox="0 0 24 24">
+        <circle cx="12" cy="5.5" r="1"/>
+        <circle cx="12" cy="12" r="1"/>
+        <circle cx="12" cy="18.5" r="1"/>
+      </symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24">
+        <path d="M4 7h10"/>
+        <path d="M18 7h2"/>
+        <circle cx="16" cy="7" r="2"/>
+        <path d="M4 17h4"/>
+        <path d="M12 17h8"/>
+        <circle cx="10" cy="17" r="2"/>
+      </symbol>
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 11v5"/>
+        <path d="M12 8h.01"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- HEADER & APP BRANDING -->
+  <header id="appHeader">
+    <div class="header-content">
+      <div class="header-top-row header-main-row">
+        <div class="header-brand app-brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg class="icon icon-md"><use href="#i-paddle"></use></svg>
+          </span>
+          <div class="app-title-group">
+            <h1 class="header-title">SpinRobin</h1>
+            <span class="header-subtitle app-subtitle">Table 1 &middot; Longest-Wait-First</span>
+          </div>
+        </div>
+
+        <!-- CATEGORY SELECTOR (SEGMENTED CONTROL WITH SLIDING THUMB) -->
+        <div class="category-toggle-wrap" id="categoryToggleWrap" role="tablist" aria-label="Category" data-active="singles">
+          <span class="segment-thumb" aria-hidden="true"></span>
+          <button type="button" class="category-btn active" id="btnCatSingles" role="tab" aria-selected="true" title="Switch to Singles">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-user"></use></svg>
+            <span>Singles</span>
+          </button>
+          <button type="button" class="category-btn" id="btnCatDoubles" role="tab" aria-selected="false" title="Switch to Doubles">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-users"></use></svg>
+            <span>Doubles</span>
+          </button>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" class="btn-icon-ghost" id="btnToggleAddBar" aria-label="Add player" title="Add player" aria-expanded="false" aria-controls="managerBarSection">
+            <svg class="icon icon-md" aria-hidden="true"><use href="#i-plus"></use></svg>
+          </button>
+          <div class="more-menu-anchor">
+            <button type="button" class="btn-icon-ghost" id="btnMoreMenu" aria-label="More options" title="More options" aria-haspopup="true" aria-expanded="false" aria-controls="moreMenuPopover">
+              <svg class="icon icon-md" aria-hidden="true"><use href="#i-more"></use></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- NAVIGATION TABS (TOP UNDERLINE ON >=768px, BOTTOM TAB BAR ON <768px) -->
+      <nav class="view-tabs" id="viewTabsNav" role="tablist" aria-label="Views">
+        <span class="tab-indicator" id="tabIndicator" aria-hidden="true"></span>
+        <button type="button" class="tab-btn active" id="tabMatchups" data-view="matchups" role="tab" aria-selected="true" aria-current="page">
+          <svg class="icon icon-md" aria-hidden="true"><use href="#i-paddle"></use></svg>
+          <span class="tab-label">Table</span>
+        </button>
+        <button type="button" class="tab-btn" id="tabStandings" data-view="standings" role="tab" aria-selected="false">
+          <svg class="icon icon-md" aria-hidden="true"><use href="#i-bar-chart"></use></svg>
+          <span class="tab-label">Standings</span>
+        </button>
+        <button type="button" class="tab-btn" id="tabCrosstable" data-view="crosstable" role="tab" aria-selected="false">
+          <svg class="icon icon-md" aria-hidden="true"><use href="#i-grid"></use></svg>
+          <span class="tab-label">Matrix</span>
+        </button>
+        <button type="button" class="tab-btn" id="tabFairness" data-view="fairness" role="tab" aria-selected="false">
+          <svg class="icon icon-md" aria-hidden="true"><use href="#i-clock"></use></svg>
+          <span class="tab-label">Wait</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MORE MENU (POPOVER ON DESKTOP, BOTTOM SHEET ON PHONES) -->
+  <div class="menu-backdrop" id="moreMenuBackdrop" aria-hidden="true"></div>
+  <div class="more-menu-panel" id="moreMenuPopover" role="menu" aria-label="App options" aria-hidden="true">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="more-menu-header">
+      <span class="more-menu-title">Options</span>
+      <button type="button" class="btn-icon-ghost modal-close-sm" id="btnCloseMoreMenu" aria-label="Close options" title="Close">
+        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-x"></use></svg>
+      </button>
+    </div>
+    <div class="more-menu-list">
+      <button type="button" class="more-menu-item" id="themeToggleBtn" role="menuitem" title="Toggle Light/Dark Theme" aria-label="Toggle theme">
+        <span id="themeIcon" class="menu-item-icon" aria-hidden="true"><svg class="icon icon-md"><use href="#i-sun"></use></svg></span>
+        <span class="menu-item-text">
+          <span class="menu-item-label">Theme</span>
+          <span class="menu-item-sub" id="themeStatusLabel">Dark</span>
+        </span>
+      </button>
+      <button type="button" class="more-menu-item" id="densityToggleBtn" role="menuitem" title="Toggle density" aria-label="Toggle density">
+        <span id="densityIcon" class="menu-item-icon" aria-hidden="true"><svg class="icon icon-md"><use href="#i-sliders"></use></svg></span>
+        <span class="menu-item-text">
+          <span class="menu-item-label">Density</span>
+          <span class="menu-item-sub" id="densityStatusLabel">Compact</span>
+        </span>
+      </button>
+      <button type="button" class="more-menu-item" id="printBtn" role="menuitem" title="Print Score Sheets" aria-label="Print score sheets">
+        <span class="menu-item-icon" aria-hidden="true"><svg class="icon icon-md"><use href="#i-printer"></use></svg></span>
+        <span class="menu-item-text">
+          <span class="menu-item-label">Print</span>
+          <span class="menu-item-sub">Score sheets &amp; table</span>
+        </span>
+      </button>
+      <div class="more-menu-divider" role="separator"></div>
+      <button type="button" class="more-menu-item" id="resetSessionBtn" role="menuitem" title="Reset Session (clear matches, keep player roster)" aria-label="Reset session">
+        <span class="menu-item-icon" aria-hidden="true"><svg class="icon icon-md"><use href="#i-broom"></use></svg></span>
+        <span class="menu-item-text">
+          <span class="menu-item-label">Reset Session</span>
+          <span class="menu-item-sub">Clear matches, keep roster</span>
+        </span>
+      </button>
+      <button type="button" class="more-menu-item is-danger" id="resetTournamentBtn" role="menuitem" title="Reset tournament and clear records" aria-label="Reset all">
+        <span class="menu-item-icon" aria-hidden="true"><svg class="icon icon-md"><use href="#i-refresh"></use></svg></span>
+        <span class="menu-item-text">
+          <span class="menu-item-label">Reset All</span>
+          <span class="menu-item-sub">Clear players &amp; matches</span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- STICKY CURRENT-STATE BANNER (ALWAYS VISIBLE ON SCROLL) -->
+  <aside class="fairness-banner" id="liveStateBanner" aria-label="Current table status">
+    <div class="fairness-inner">
+      <div class="fairness-pill" id="fairnessSummaryText">
+        <span class="status-dot dot-pending" aria-hidden="true"></span>
+        <span>Ready &middot; Add players to start</span>
+      </div>
+      <div class="fairness-right">
+        <span class="text-muted font-xs fairness-sub" id="fairnessSubText">
+          Longest-Wait-First &middot; Rematch guard on
+        </span>
+        <button type="button" class="btn-jump-live" id="btnJumpToLive" aria-label="Jump to live match" title="Jump to live match" hidden>
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron-up"></use></svg>
+          <span class="jump-live-label">Live</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MANAGER BAR (COLLAPSIBLE ON PHONES SO QUEUE IS IMMEDIATELY VISIBLE) -->
+  <section class="manager-bar" id="managerBarSection">
+    <div class="manager-inner">
+      <!-- Singles Input Form -->
+      <form class="add-player-box" id="formAddSingles">
+        <input type="text" id="newPlayerInput" class="input-text" placeholder="Enter player name..." maxlength="35" autocomplete="off" aria-label="Player name">
+        <button type="submit" class="btn btn-primary" id="addPlayerBtn">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-plus"></use></svg>
+          <span>Add</span>
+        </button>
+      </form>
+
+      <!-- Doubles Input Form (Fixed Teams) -->
+      <form class="add-player-box" id="formAddDoubles" style="display: none;">
+        <div class="input-row">
+          <input type="text" id="newPartnerAInput" class="input-text" placeholder="Partner A..." maxlength="30" autocomplete="off" aria-label="Partner A name">
+          <input type="text" id="newPartnerBInput" class="input-text" placeholder="Partner B..." maxlength="30" autocomplete="off" aria-label="Partner B name">
+        </div>
+        <button type="submit" class="btn btn-primary" id="addTeamBtn">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-plus"></use></svg>
+          <span>Add Team</span>
+        </button>
+      </form>
+
+      <!-- Doubles Pairing Mode Toggle (Shuffle Partners vs Fixed Teams) -->
+      <div class="doubles-mode-wrap" id="doublesModeWrap" style="display: none;" role="tablist" aria-label="Doubles pairing mode" data-mode="mix">
+        <span class="segment-thumb" aria-hidden="true"></span>
+        <button type="button" class="doubles-mode-btn active" id="btnDoublesMix" role="tab" aria-selected="true" title="Shuffle partners automatically based on winner/loser and fair wait time">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-shuffle"></use></svg>
+          <span>Shuffle Partners</span>
+        </button>
+        <button type="button" class="doubles-mode-btn" id="btnDoublesFixed" role="tab" aria-selected="false" title="Keep locked partner pairs">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-users"></use></svg>
+          <span>Fixed Teams</span>
+        </button>
+      </div>
+
+      <!-- Grouped Actions & Stats -->
+      <div class="manager-meta-row">
+        <div class="quota-row">
+          <div class="quota-select-wrap">
+            <label for="targetMatchesSelect" class="quota-label" id="quotaSelectLabel" style="display: none;">Mode:</label>
+            <select id="targetMatchesSelect" class="select-dropdown" aria-label="Mode" style="display: none;">
+              <option value="infinite" selected>Infinite Longest-Wait-First</option>
+            </select>
+            <button type="button" class="btn btn-sm btn-ghost-bordered" id="btnResetSessionManager" title="Clear match history and restart queue (keeps player roster)" aria-label="Reset session">
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#i-broom"></use></svg>
+              <span>Reset Session</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="stats-summary">
+          <div class="stat-pill cursor-pointer" id="statRosterPill" role="button" tabindex="0" title="View Active Roster" aria-label="View Active Roster">
+            <span id="statRosterTypeLabel">Players</span>
+            <strong id="statPlayerCount">0</strong>
+          </div>
+          <div class="stat-pill">
+            <span>Matches</span>
+            <strong><span id="statCompletedMatches">0</span>/<span id="statTotalMatches">0</span></strong>
+          </div>
+          <div class="stat-pill">
+            <span>Active</span>
+            <strong id="statProgressPercent">100%</strong>
+            <div class="progress-bar-wrap" aria-hidden="true">
+              <div class="progress-bar-fill" id="progressBarFill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE ROSTER CARD BOX (TAP TO OPEN RECEIPT) -->
+  <section class="roster-bar" id="rosterBarSection">
+    <div class="roster-bar-inner">
+      <div class="roster-box-card" id="btnOpenRosterReceipt" role="button" tabindex="0" aria-label="Open Active Players Roster" title="View and manage active players">
+        <div class="roster-box-header-row">
+          <span class="roster-box-icon" aria-hidden="true">
+            <svg class="icon icon-sm"><use href="#i-users"></use></svg>
+          </span>
+          <span class="roster-box-title" id="rosterBoxTitle">Active Roster</span>
+          <span class="roster-box-badge badge-success" id="rosterBoxBadge">0 Active</span>
+        </div>
+        <div class="roster-box-preview" id="rosterBoxPreview">No players registered yet</div>
+      </div>
+      <!-- Hidden compatibility container -->
+      <div id="rosterChipsContainer" style="display: none;"><span id="rosterTitle" style="display: none;"></span></div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main id="mainContent">
+    <!-- VIEW 1: DEDICATED 1-COURT SCHEDULE -->
+    <section id="viewMatchups">
+      <!-- Filter & search bar -->
+      <div class="filter-bar">
+        <div class="filter-group">
+          <span class="filter-label">Status</span>
+          <button type="button" class="filter-btn active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="pending">Pending</button>
+          <button type="button" class="filter-btn" data-filter="completed">Done</button>
+        </div>
+
+        <div class="filter-group">
+          <select id="playerFilterSelect" class="select-dropdown filter-select" aria-label="Filter by participant">
+            <option value="">All</option>
+          </select>
+        </div>
+
+        <div class="filter-group flex-1 search-input-wrap">
+          <svg class="icon icon-sm search-input-icon" aria-hidden="true"><use href="#i-search"></use></svg>
+          <input type="text" id="searchMatchInput" class="input-text filter-search" placeholder="Search..." aria-label="Search matches">
+        </div>
+
+        <div class="filter-group">
+          <label class="toggle-rematch-wrap" title="Avoid pairing the same two players back to back if anyone else is available">
+            <input type="checkbox" id="toggleAvoidRematch" checked>
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-ban"></use></svg>
+            <span>No rematch</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Court 1 Live Container -->
+      <div class="court-stage" id="matchesContainer">
+        <!-- Dynamically rendered -->
+      </div>
+    </section>
+
+    <!-- VIEW 2: LEADERBOARD / STANDINGS -->
+    <section id="viewStandings" style="display: none;">
+      <div class="standings-card">
+        <div class="card-title-bar">
+          <h2 class="card-title">
+            <svg class="icon icon-md" aria-hidden="true"><use href="#i-trophy"></use></svg>
+            <span id="standingsCategoryTitle">Singles Leaderboard</span>
+          </h2>
+          <span class="text-muted font-xs">
+            Ranked by Wins &middot; Win Rate &middot; Diff &middot; Streak
+          </span>
+        </div>
+
+        <div class="table-responsive">
+          <table class="modern-table" aria-label="Standings">
+            <thead>
+              <tr>
+                <th style="width: 36px;">#</th>
+                <th id="thParticipantHeader">Player</th>
+                <th>P</th>
+                <th>W</th>
+                <th>L</th>
+                <th>Win %</th>
+                <th>Diff</th>
+                <th>Streak</th>
+                <th>Points</th>
+                <th>Form</th>
+              </tr>
+            </thead>
+            <tbody id="standingsTableBody">
+              <!-- Dynamic Rows -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: CROSS TABLE MATRIX -->
+    <section id="viewCrosstable" style="display: none;">
+      <div class="crosstable-container">
+        <details class="crosstable-accordion" open>
+          <summary class="card-title-bar">
+            <h2 class="card-title">
+              <svg class="icon icon-md" aria-hidden="true"><use href="#i-grid"></use></svg>
+              <span id="crosstableCategoryTitle">Head-to-Head Cross Table</span>
+            </h2>
+            <span class="text-muted font-xs accordion-summary-hint">
+              <span>Played matches only</span>
+              <svg class="icon icon-sm accordion-chevron" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+            </span>
+          </summary>
+
+          <div class="table-responsive margin-top-1">
+            <table class="crosstable" id="crosstableMatrix" aria-label="Cross Table Matrix">
+              <!-- Dynamic Matrix -->
+            </table>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- VIEW 4: WAIT BOARD -->
+    <section id="viewFairness" style="display: none;">
+      <div class="standings-card">
+        <div class="card-title-bar">
+          <h2 class="card-title">
+            <svg class="icon icon-md" aria-hidden="true"><use href="#i-clock"></use></svg>
+            <span>Queue Wait Board</span>
+          </h2>
+          <span class="text-muted font-xs" id="fairnessMonitorSubtitle">
+            Longest-Wait-First: Ticket number determines queue position.
+          </span>
+        </div>
+
+        <div class="fairness-grid" id="fairnessGrid">
+          <!-- Dynamic Wait Cards -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FLOATING ADD PLAYER BUTTON (PHONES ONLY) -->
+  <button type="button" class="fab-add-player" id="btnFabAddPlayer" aria-label="Add player" title="Add player">
+    <svg class="icon icon-md" aria-hidden="true"><use href="#i-plus"></use></svg>
+  </button>
+
+  <!-- EDIT PARTICIPANT MODAL -->
+  <div class="modal-backdrop" id="editModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">Edit Participant</h3>
+        <button type="button" class="modal-close" id="closeEditModalBtn" aria-label="Close modal" title="Close">
+          <svg class="icon icon-md" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
+      </div>
+
+      <!-- Singles Edit Form -->
+      <div id="modalSinglesFields">
+        <label for="editPlayerNameInput" class="form-label">Player Name</label>
+        <input type="text" id="editPlayerNameInput" class="input-text full-width" maxlength="35">
+      </div>
+
+      <!-- Doubles Edit Form -->
+      <div id="modalDoublesFields" style="display: none; flex-direction: column; gap: var(--space-2);">
+        <label for="editPartnerAInput" class="form-label">Partner A Name</label>
+        <input type="text" id="editPartnerAInput" class="input-text full-width" maxlength="30">
+
+        <label for="editPartnerBInput" class="form-label margin-top-1">Partner B Name</label>
+        <input type="text" id="editPartnerBInput" class="input-text full-width" maxlength="30">
+
+        <div class="flex-row gap-1 margin-top-1">
+          <button type="button" class="btn btn-sm flex-1" id="btnModalSwapPartners">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-swap"></use></svg>
+            <span>Swap Partner A &amp; B</span>
+          </button>
+        </div>
+
+        <div class="swap-teams-box">
+          <div class="swap-teams-title">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-swap"></use></svg>
+            <span>Switch player with another team</span>
+          </div>
+          <div class="input-row">
+            <select id="modalSwapPlayerPick" class="select-dropdown flex-1" aria-label="Select player to trade">
+              <option value="A">Trade Partner A</option>
+              <option value="B">Trade Partner B</option>
+            </select>
+            <select id="modalSwapTargetTeam" class="select-dropdown flex-2" aria-label="Select target team">
+              <!-- Dynamically populated -->
+            </select>
+            <select id="modalSwapTargetPartner" class="select-dropdown flex-1" aria-label="Select partner in target team">
+              <option value="A">with Partner A</option>
+              <option value="B">with Partner B</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-sm btn-primary margin-top-1 full-width" id="btnExecuteTeamSwap">
+            Execute Player Trade
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn" id="cancelEditModalBtn">Cancel</button>
+        <button type="button" class="btn btn-primary" id="saveEditModalBtn">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRADE / REBALANCE MATCH MODAL -->
+  <div class="modal-backdrop" id="tradeModal" role="dialog" aria-modal="true" aria-labelledby="tradeModalTitle">
+    <div class="modal-box">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h3 class="modal-title" id="tradeModalTitle">Rebalance Matchup</h3>
+        <button type="button" class="modal-close" id="closeTradeModalBtn" aria-label="Close modal" title="Close">
+          <svg class="icon icon-md" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
+      </div>
+
+      <div>
+        <div class="trade-step-label">Choose who to replace in this match</div>
+        <div class="trade-selector-group" id="tradeTargetSelectorGroup">
+          <!-- Dynamically populated buttons -->
+        </div>
+
+        <div class="manual-trade-box margin-top-3">
+          <div class="manual-trade-label">Swap with anyone in roster</div>
+          <div class="input-row trade-select-row">
+            <select id="tradeManualSelect" class="select-dropdown flex-1" aria-label="Select participant from roster">
+              <!-- Dynamically populated -->
+            </select>
+            <button type="button" class="btn btn-primary" id="btnExecuteManualTrade">
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#i-swap"></use></svg>
+              <span>Swap Ticket</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn" id="cancelTradeModalBtn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACCESSIBILITY LIVE REGION -->
+  <div id="a11yLiveRegion" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ROSTER RECEIPT MODAL -->
+  <div class="modal-backdrop roster-receipt-backdrop" id="rosterReceiptModal" role="dialog" aria-modal="true" aria-labelledby="receiptModalTitle" style="display: none;">
+    <div class="receipt-paper">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="receipt-modal-header">
+        <div class="receipt-modal-title-wrap">
+          <svg class="icon icon-md" aria-hidden="true"><use href="#i-users"></use></svg>
+          <h3 id="receiptModalTitle" class="modal-title">Active Roster</h3>
+        </div>
+        <button type="button" class="modal-close" id="closeReceiptModalBtn" aria-label="Close roster" title="Close">
+          <svg class="icon icon-md" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
+      </div>
+      <span id="receiptCategoryLabel" class="sr-only"></span>
+      <span id="receiptTimestamp" class="sr-only"></span>
+      <span id="receiptSerial" class="sr-only"></span>
+
+      <!-- Summary KPI Block -->
+      <div class="receipt-summary-block">
+        <div class="receipt-stat">
+          <span class="receipt-stat-num" id="receiptCountTotal">0</span>
+          <span class="receipt-stat-lbl">Total</span>
+        </div>
+        <div class="receipt-stat">
+          <span class="receipt-stat-num text-success" id="receiptCountActive">0</span>
+          <span class="receipt-stat-lbl">Active</span>
+        </div>
+        <div class="receipt-stat">
+          <span class="receipt-stat-num text-warning" id="receiptCountResting">0</span>
+          <span class="receipt-stat-lbl">Resting</span>
+        </div>
+      </div>
+
+      <div class="receipt-hint-text">
+        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-grip"></use></svg>
+        <span>Hold handle to drag reorder &middot; Use menu to rest or activate</span>
+      </div>
+
+      <!-- Receipt Players List -->
+      <div class="receipt-items-container" id="receiptItemsList">
+        <!-- Dynamically populated rows -->
+      </div>
+
+      <!-- Receipt Footer -->
+      <div class="receipt-footer">
+        <div class="receipt-actions-bottom">
+          <button type="button" class="btn btn-primary btn-block" id="btnCloseReceiptModal">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"></use></svg>
+            <span>Done</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRM DESTRUCTIVE ACTION MODAL -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-box modal-box-sm">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h3 class="modal-title" id="confirmModalTitle">Confirm Action</h3>
+        <button type="button" class="modal-close" id="closeConfirmModalBtn" aria-label="Close modal" title="Close">
+          <svg class="icon icon-md" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="confirmModalBody">
+        Are you sure you want to proceed?
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" id="cancelConfirmModalBtn">Cancel</button>
+        <button type="button" class="btn btn-primary" id="acceptConfirmModalBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="./app.js?v=3.1" defer></script>
+</body>
+</html>
